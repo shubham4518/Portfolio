@@ -228,13 +228,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form) return; // safety
 
     // Initialize EmailJS with your public key
-    emailjs.init("sm08AnEPv9i2Vfjzu");  // your real public key
+    emailjs.init("7SESLHSOsDtex882b");  // your real public key
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
         emailjs.sendForm(
-            "service_jtnlzjh",   // your Service ID
+            "service_qmhain4",   // your Service ID
             "template_1g0ebr8",  // your Template ID
             form
         ).then(
@@ -251,4 +251,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 }
+
 
