@@ -221,24 +221,34 @@ function initContactForm() {
         return;
     }
 
-    // TODO: Put your actual EmailJS public key, service ID, and template ID here
-    emailjs.init('YOUR_PUBLIC_KEY');
+  // ----- CONTACT FORM (EmailJS) -----
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contact-form');
 
-    form.addEventListener('submit', function(e) {
+    if (!form) return; // safety
+
+    // Initialize EmailJS with your public key
+    emailjs.init("sm08AnEPv9i2Vfjzu");  // your real public key
+
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
 
         emailjs.sendForm(
-            'YOUR_SERVICE_ID',  // e.g. service_xxx
-            'YOUR_TEMPLATE_ID', // e.g. template_xxx
+            "service_jtnlzjh",   // your Service ID
+            "template_1g0ebr8",  // your Template ID
             form
         ).then(
             () => {
-                alert('✅ Message sent successfully!');
+                alert("✅ Message sent successfully!");
                 form.reset();
             },
             (error) => {
-                alert('❌ Failed to send message: ' + (error.text || 'Unknown error'));
+                console.error(error);
+                alert("❌ Failed to send message: " + (error.text || "Unknown error"));
             }
         );
     });
+});
+
 }
+
